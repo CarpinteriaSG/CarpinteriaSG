@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carpintería Jesús</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; background:#f9f9f9; }
+    header { background:#333; color:white; padding:15px; text-align:center; }
+    nav a { color:white; margin:0 15px; text-decoration:none; }
+    section { padding:40px; text-align:center; }
+    footer { background:#333; color:white; text-align:center; padding:10px; }
+
+    /* Carrusel */
+    .carrusel { position: relative; max-width: 600px; margin: auto; }
+    .carrusel img { width:100%; border-radius:10px; display:none; }
+    .carrusel img.active { display:block; }
+    .botones button { padding:10px 20px; margin:5px; cursor:pointer; }
+    .indicadores { margin-top:15px; }
+    .indicadores span {
+      height:15px; width:15px; margin:5px; display:inline-block;
+      background:#ccc; border-radius:50%; cursor:pointer;
+    }
+    .indicadores .activo { background:#333; }
+
+    /* Galería */
+    .botones-filtro button { margin:5px; padding:10px 20px; cursor:pointer; }
+    .galeria { display:flex; flex-wrap:wrap; justify-content:center; }
+    .galeria img { width:200px; margin:10px; border-radius:8px; display:none; }
+
+    /* Formulario */
+    form { max-width:400px; margin:auto; background:#fff; padding:20px; border-radius:10px; }
+    input, textarea { width:100%; padding:10px; margin:10px 0; border:1px solid #ccc; border-radius:5px; }
+    button.enviar { padding:10px 20px; background:#333; color:white; border:none; cursor:pointer; border-radius:5px; }
+    button.enviar:hover { background:#555; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Carpintería Jesús</h1>
+    <nav>
+      <a href="#carrusel">Inicio</a>
+      <a href="#galeria">Galería</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- Carrusel -->
+  <section id="carrusel">
+    <h2>Trabajos Destacados</h2>
+    <div class="carrusel">
+      <img src="img/cocina.jpg" alt="Cocina" class="active">
+      <img src="img/puerta.jpg" alt="Puerta">
+      <img src="img/comedor.jpg" alt="Comedor">
+      <img src="img/recamara.jpg" alt="Recámara">
+      <img src="img/buro.jpg" alt="Buró">
+      <img src="img/tocador.jpg" alt="Tocador">
+    </div>
+    <div class="botones">
+      <button onclick="anterior()">Anterior</button>
+      <button onclick="siguiente()">Siguiente</button>
+    </div>
+    <div class="indicadores"></div>
+  </section>
+
+  <!-- Galería con filtros -->
+  <section id="galeria">
+    <h2>Galería</h2>
+    <div class="botones-filtro">
+      <button onclick="filtrar('cocina')">Cocinas</button>
+      <button onclick="filtrar('puerta')">Puertas</button>
+      <button onclick="filtrar('comedor')">Comedores</button>
+      <button onclick="filtrar('recamara')">Recámaras</button>
+      <button onclick="filtrar('buro')">Burós</button>
+      <button onclick="filtrar('tocador')">Tocadores</button>
+      <button onclick="filtrar('todos')">Mostrar Todo</button>
+    </div>
+    <div class="galeria">
+      <img src="img/cocina.jpg" alt="Cocina" class="cocina">
+      <img src="img/puerta.jpg" alt="Puerta" class="puerta">
+      <img src="img/comedor.jpg" alt="Comedor" class="comedor">
+      <img src="img/recamara.jpg" alt="Recámara" class="recamara">
+      <img src="img/buro.jpg" alt="Buró" class="buro">
+      <img src="img/tocador.jpg" alt="Tocador" class="tocador">
+    </div>
+  </section>
+
+  <!-- Formulario WhatsApp -->
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <form id="formulario">
+      <input type="text" id="nombre" placeholder="Tu nombre" required>
+      <textarea id="mensaje" placeholder="Escribe tu mensaje..." required></textarea>
+      <button type="submit" class="enviar">Enviar por WhatsApp</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Carpintería Jesús</p>
+  </footer>
+
+  <script>
+    // Carrusel
+    let indice = 0;
+    const imagenes = document.querySelectorAll('.carrusel img');
+    const indicadores = document.querySelector('.indicadores');
+
+    imagenes.forEach((_, i) => {
+      const punto = document.createElement('span');
+      punto.addEventListener('click', () => {
+        indice = i;
+        mostrarImagen(indice);
+      });
+      indicadores.appendChild(punto);
+    });
+
+    function mostrarImagen(n) {
+      imagenes.forEach((img, i) => {
+        img.classList.remove('active');
+        if(i === n) img.classList.add('active');
+      });
+      actualizarIndicadores();
+    }
+
+    function actualizarIndicadores() {
+      const puntos = indicadores.querySelectorAll('span');
+      puntos.forEach((p, i) => {
+        p.classList.remove('activo');
+        if(i === indice) p.classList.add('activo');
+      });
+    }
+
+    function siguiente() {
+      indice = (indice + 1) % imagenes.length;
+      mostrarImagen(indice);
+    }
+
+    function anterior() {
+      indice = (indice - 1 + imagenes.length) % imagenes.length;
+      mostrarImagen(indice);
+    }
+
+    setInterval(() => { siguiente(); }, 5000);
+    mostrarImagen(indice);
+
+    // Galería con filtros
+    function filtrar(categoria) {
+      let fotos = document.querySelectorAll('.galeria img');
+      fotos.forEach(img => {
+        if (categoria === 'todos') {
+          img.style.display = 'block';
+        } else {
+          img.style.display = img.classList.contains(categoria) ? 'block' : 'none';
+        }
+      });
+    }
+    window.onload = () => filtrar('todos');
+
+    // Formulario WhatsApp
+    document.getElementById("formulario").addEventListener("submit", function(e){
+      e.preventDefault();
+      let nombre = document.getElementById("nombre").value;
+      let mensaje = document.getElementById("mensaje").value;
+
+      // ⚠️ Reemplaza con tu número real en formato internacional
+      let telefono = "5215551234567"; // Ejemplo: 52 (México) + número
+
+      let url = `https://wa.me/${telefono}?text=Hola, soy ${nombre}. ${mensaje}`;
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
